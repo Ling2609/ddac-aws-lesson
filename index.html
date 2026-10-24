@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AWS from the Ground Up</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>AWS from the Ground Up</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,11 +104,59 @@ h2{font-family:var(--display);font-size:1.7rem;margin:0 0 6px;letter-spacing:-.0
 .hint-c.not .when{color:var(--muted)}
 .xpill rect{fill:rgba(246,160,74,.16);stroke:#f6a04a;stroke-width:2}
 #stage .xpill text{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:.12em;fill:#f6a04a}
+.study{margin-top:34px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:600 15px var(--body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px 10px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:7px;align-items:center}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.cnt{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.panel{padding-top:16px}
+.panel>.sub{margin:0 0 12px}
+details.scope{max-width:80ch;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 14px}
+details.scope summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.scope p{margin:8px 0 2px;font-size:14.5px;color:var(--muted)}
+.hgroup{margin-bottom:18px;max-width:900px}
+.hgroup h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.hrow{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:6px}
+.hrow summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:11px 14px}
+.hrow summary::-webkit-details-marker{display:none}
+summary{list-style:none}
+.hrow summary::before{content:"+";font-family:var(--mono);color:var(--accent);width:1ch;flex:none}
+.hrow[open] summary::before{content:"–"}
+.hrow .ht{font-weight:700;flex:1;min-width:0}
+.hrow .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.hb{padding:0 14px 12px 34px;display:grid;gap:10px}
+.hb p{margin:0;color:var(--fg);font-size:15px}
+.watch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.watch>span{font-size:13px;color:var(--muted);margin-right:2px}
+.hgroup.not h3{color:var(--muted)}
+.nrow{display:grid;gap:2px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;margin-bottom:6px;font-size:14.5px}
+.nrow span{color:var(--muted)}
+details.acc{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:6px;max-width:900px}
+details.acc summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;padding:11px 14px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc .num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+details.acc .nm{font-weight:700;flex:1}
+details.acc .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+details.acc.here{border-color:var(--accent-line)}
+.slist{margin:0;padding:0 8px 10px 40px;display:grid;gap:1px;list-style:decimal;color:var(--muted);font-size:13px}
+.slist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:6px;font-size:14.5px;color:var(--fg);width:calc(100% - 16px)}
+.slist button:hover{background:var(--surface2)}
+.slist button[aria-current="true"]{background:var(--accent-bg);color:var(--accent);font-weight:700}
+.slist button:focus-visible{outline:2px solid var(--accent)}
+.slist .star{color:var(--accent)}
+.kwgroup .kwlist{padding:0 14px 12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filters button{font:600 13.5px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.filters button[aria-pressed="true"] .cnt{background:transparent;color:inherit;border-color:currentColor}
+.quiz{max-width:900px}
 .kwtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .kwtools input{font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);min-width:0;flex:1;max-width:420px}
 .kwcount{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .kwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.kwgroup{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.kwgroup{min-width:0}
 .kwgroup h3{font-family:var(--display);font-size:1rem;margin:0 0 8px}
 .kwlist{display:flex;flex-wrap:wrap;gap:6px}
 .kw{all:unset;cursor:pointer;font-size:13.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--fg)}
@@ -121,14 +164,14 @@ h2{font-family:var(--display);font-size:1.7rem;margin:0 0 6px;letter-spacing:-.0
 .kw:focus-visible{outline:2px solid var(--accent)}
 
 .quiz{display:grid;gap:10px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px}
+.quiz details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.quiz summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px}
 summary::-webkit-details-marker{display:none}
-summary .qt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:3px;flex:none;width:7.5em}
-details[open] summary{margin-bottom:8px}
-details .ans{padding-left:calc(7.5em + 10px);color:var(--fg)}
-details .ans p{margin:.3em 0}
-@media (max-width:620px){ details .ans{padding-left:0} summary{flex-direction:column;gap:2px} summary .qt{width:auto} .cap{font-size:1rem} }
+.quiz summary .qt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding-top:4px;flex:none;width:10.5em}
+.quiz details[open] summary{margin-bottom:8px}
+.quiz details .ans{padding-left:calc(10.5em + 10px);color:var(--fg)}
+.quiz details .ans p{margin:.3em 0}
+@media (max-width:620px){ .quiz details .ans{padding-left:0} .quiz summary{flex-direction:column;gap:2px} .quiz summary .qt{width:auto} .cap{font-size:1rem} details.acc summary,.hrow summary{flex-wrap:wrap} details.acc .meta{width:100%;padding-left:2.4em} }
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -276,9 +319,6 @@ path.capl{fill:none;stroke:var(--st-fg);stroke-width:3;stroke-dasharray:12 8}
   .pk{display:none} .hl{animation:none}
 }
 </style>
-</head>
-<body>
-
 
 <div class="wrap">
   <header class="top">
@@ -321,35 +361,36 @@ path.capl{fill:none;stroke:var(--st-fg);stroke-width:3;stroke-dasharray:12 8}
     <div class="prog" id="prog" aria-label="Scenes"></div>
   </div>
 
-  <section aria-labelledby="hHint">
-    <h2 id="hHint">Exam hints from class</h2>
-    <p class="sub">Everything your lecturer said she will ask, asked in class, or flagged, from the Week 1–5 notes and your 15 and 22 Oct jottings. Scenes marked ★ are exam hints. Tap a scene to watch it, then try the matching questions under Check yourself.</p>
-    <div class="hints" id="hints"></div>
-  </section>
-
-  <section aria-labelledby="hChap">
-    <h2 id="hChap">Chapters</h2>
-    <p class="sub">Jump to any scene. Your place is remembered on this device.</p>
-    <div class="chap" id="chap"></div>
-  </section>
-
-  <section aria-labelledby="hKw">
-    <h2 id="hKw">Keyword index</h2>
-    <p class="sub">Every term from your materials, grouped by chapter. Tap one to open the scene that explains it.</p>
-    <div class="kwtools"><input id="kwq" type="search" placeholder="Find a keyword, e.g. hypervisor, NACL, Boto3" aria-label="Find a keyword"><span class="kwcount" id="kwcount"></span></div>
-    <div class="kwgrid" id="kwgrid"></div>
-  </section>
-
-  <section aria-labelledby="hQ">
-    <h2 id="hQ">Check yourself</h2>
-    <p class="sub">DDAC exam style: fill in the blanks, short answers, case studies. Say the answer out loud first, then open it.</p>
-    <div class="quiz" id="quiz"></div>
-  </section>
-
-  <section aria-labelledby="hG">
-    <h2 id="hG">AWS services in plain words</h2>
-    <p class="sub">One line each, with an everyday picture.</p>
-    <div class="tblwrap"><table id="gloss"><thead><tr><th>Service</th><th>What it does</th><th>Think of it as</th></tr></thead><tbody></tbody></table></div>
+  <section class="study" aria-label="Study tools">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" type="button" data-p="hints" id="t-hints">★ Exam hints <span class="cnt" id="c-hints"></span></button>
+      <button role="tab" type="button" data-p="chap" id="t-chap">Chapters <span class="cnt" id="c-chap"></span></button>
+      <button role="tab" type="button" data-p="kw" id="t-kw">Keywords <span class="cnt" id="c-kw"></span></button>
+      <button role="tab" type="button" data-p="quiz" id="t-quiz">Practice <span class="cnt" id="c-quiz"></span></button>
+      <button role="tab" type="button" data-p="gloss" id="t-gloss">Glossary <span class="cnt" id="c-gloss"></span></button>
+    </div>
+    <div class="panel" id="p-hints" role="tabpanel" aria-labelledby="t-hints">
+      <p class="sub">What your lecturer said she will ask, asked in class, or flagged. Open a hint to see what to know and which scenes cover it.</p>
+      <details class="scope"><summary>Exam format and scope</summary><p id="scopeTxt"></p></details>
+      <div id="hints"></div>
+    </div>
+    <div class="panel" id="p-chap" role="tabpanel" aria-labelledby="t-chap" hidden>
+      <p class="sub">All 85 scenes by chapter. ★ = exam hint. Your place is remembered on this device.</p>
+      <div id="chap"></div>
+    </div>
+    <div class="panel" id="p-kw" role="tabpanel" aria-labelledby="t-kw" hidden>
+      <div class="kwtools"><input id="kwq" type="search" placeholder="Find a keyword, e.g. hypervisor, NACL, Boto3" aria-label="Find a keyword"><span class="kwcount" id="kwcount"></span></div>
+      <div id="kwgrid"></div>
+    </div>
+    <div class="panel" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+      <div class="filters" id="qf" role="group" aria-label="Filter questions"></div>
+      <p class="sub">Say the answer out loud first, then open it. Mark values are estimates.</p>
+      <div class="quiz" id="quiz"></div>
+    </div>
+    <div class="panel" id="p-gloss" role="tabpanel" aria-labelledby="t-gloss" hidden>
+      <p class="sub">One line each, with an everyday picture.</p>
+      <div class="tblwrap"><table id="gloss"><thead><tr><th>Service</th><th>What it does</th><th>Think of it as</th></tr></thead><tbody></tbody></table></div>
+    </div>
   </section>
   <footer>Built from your CT071-3-3 DDAC slides, notes, labs and tutorials. Where your lecturer's exam answer differs from how AWS works today, the scene says “Exam:” and gives both.</footer>
 </div>
@@ -3962,12 +4003,12 @@ function caption(){
   if (isG()){
     const lines = s.g[bi];
     capText.innerHTML = '<span class="chat">' + lines.map((l, i) => `<span class="cl${i === li ? ' now' : ''}${li >= 0 && i > li ? ' later' : ''}"><b class="who w${l[0]}">${WHO[l[0]]}</b>${esc(l[1])}</span>`).join('') + '</span>';
-    const c = lines[Math.max(0, li)]; fscap.textContent = `${WHO[c[0]]}: ${c[1]}`;
+    fscap.hidden = true; fscap.textContent = '';
     const box = capText.querySelector('.chat'), now = capText.querySelector('.cl.now');
     if (box && now) box.scrollTop = now.offsetTop;
   } else {
     const t = s.b[bi] ? s.b[bi][0] : '';
-    capText.textContent = t; fscap.textContent = t;
+    capText.textContent = t; fscap.hidden = false; fscap.textContent = t;
   }
 }
 function save(){ store.set('pos', {si, bi}); }
@@ -4079,10 +4120,11 @@ S.forEach((s, i) => {
 });
 CHN.forEach((name, c) => {
   const list = S.map((s, i) => [s, i]).filter(([s]) => s.ch === c); if (!list.length) return;
-  const card = document.createElement('div'); card.className = 'chcard';
-  card.innerHTML = `<h3><span>${String(c).padStart(2, '0')}</span>${esc(name)}</h3><ol></ol>`;
-  list.forEach(([s, i]) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = (HINTMAP[s.t] ? '★ ' : '') + s.t; if (HINTMAP[s.t]) b.title = 'Exam hint: ' + HINTMAP[s.t].join(' | '); b.dataset.i = i; b.onclick = () => jump(i); li.appendChild(b); card.querySelector('ol').appendChild(li); });
-  chap.appendChild(card);
+  const stars = list.filter(([s]) => HINTMAP[s.t]).length;
+  const d = document.createElement('details'); d.className = 'acc'; d.dataset.ch = c;
+  d.innerHTML = `<summary><span class="num">${String(c).padStart(2, '0')}</span><span class="nm">${esc(name)}</span><span class="meta">${list.length} scene${list.length > 1 ? 's' : ''}${stars ? ` · ★ ${stars}` : ''}</span></summary><ol class="slist"></ol>`;
+  list.forEach(([s, i]) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${esc(s.t)}</span>${HINTMAP[s.t] ? '<span class="star" title="Exam hint">★</span>' : ''}`; if (HINTMAP[s.t]) b.title = 'Exam hint: ' + HINTMAP[s.t].join(' | '); b.dataset.i = i; b.onclick = () => jump(i); li.appendChild(b); d.querySelector('ol').appendChild(li); });
+  chap.appendChild(d);
 });
 function ui(){
   $('playLbl').textContent = playing ? 'Pause' : 'Play';
@@ -4093,6 +4135,7 @@ function ui(){
     b.firstChild.style.width = i === si ? ((bi + 1) / S[si].b.length * 100) + '%' : '0';
   });
   chap.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === si ? 'true' : 'false'));
+  if (S[si]) chap.querySelectorAll('details.acc').forEach(d => { d.classList.toggle('here', +d.dataset.ch === S[si].ch); });
 }
 function voiceUI(){ $('v1wrap').hidden = audioOK || !hasTTS; $('v2wrap').hidden = audioOK || !gossip || !hasTTS; }
 function setMode(g, keep){
@@ -4158,45 +4201,65 @@ const kwgrid = $('kwgrid'); let kwTotal = 0;
 CHN.forEach((name, c) => {
   const items = []; S.forEach((s, i) => { if (s.ch === c) (s.k || []).forEach(k => items.push([k, i])); });
   if (!items.length) return; kwTotal += items.length;
-  const g = document.createElement('div'); g.className = 'kwgroup';
-  g.innerHTML = `<h3>${c}. ${esc(name)}</h3><div class="kwlist"></div>`;
+  const g = document.createElement('details'); g.className = 'acc kwgroup';
+  g.innerHTML = `<summary><span class="num">${String(c).padStart(2, '0')}</span><span class="nm">${esc(name)}</span><span class="meta"><b class="n">${items.length}</b> keyword${items.length > 1 ? 's' : ''}</span></summary><div class="kwlist"></div>`;
   items.forEach(([k, i]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'kw'; b.textContent = k; b.title = S[i].t; b.onclick = () => jump(i); g.querySelector('.kwlist').appendChild(b); });
   kwgrid.appendChild(g);
 });
 const kwc = $('kwcount'); kwc.textContent = `${kwTotal} keywords`;
 $('kwq').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase(); let n = 0;
-  kwgrid.querySelectorAll('.kwgroup').forEach(g => { let any = 0; g.querySelectorAll('.kw').forEach(b => { const m = !q || b.textContent.toLowerCase().includes(q); b.hidden = !m; if (m){ any++; n++; } }); g.hidden = !any; });
+  kwgrid.querySelectorAll('.kwgroup').forEach(g => { let any = 0; g.querySelectorAll('.kw').forEach(b => { const m = !q || b.textContent.toLowerCase().includes(q); b.hidden = !m; if (m){ any++; n++; } });
+    g.hidden = !any; g.open = !!q && any > 0; g.querySelector('.n').textContent = any; });
   kwc.textContent = q ? `${n} of ${kwTotal}` : `${kwTotal} keywords`;
 });
 
 /* ---------- exam hints ---------- */
 const hintsEl = $('hints');
-if (window.EXAM_SCOPE){ const sc = document.createElement('p'); sc.className = 'scope'; sc.textContent = window.EXAM_SCOPE; hintsEl.before(sc); }
-(window.HINTS || []).forEach(h => {
-  const c = document.createElement('div'); c.className = 'hint-c';
-  c.innerHTML = `<span class="when">${esc(h.when)}</span><h3>${esc(h.title)}</h3><p>${esc(h.what)}</p><div class="kwlist"></div>`;
-  h.scenes.forEach(t => { const i = S.findIndex(s => s.t === t); if (i < 0) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'kw'; b.textContent = t; b.onclick = () => jump(i); c.querySelector('.kwlist').appendChild(b); });
-  hintsEl.appendChild(c);
+if (window.EXAM_SCOPE) $('scopeTxt').textContent = window.EXAM_SCOPE;
+const groups = [];
+(window.HINTS || []).forEach(h => { const [wk, ...rest] = h.when.split(' · '); let g = groups.find(x => x.wk === wk); if (!g){ g = {wk, items: []}; groups.push(g); } g.items.push([h, rest.join(' · ')]); });
+groups.forEach(g => {
+  const box = document.createElement('div'); box.className = 'hgroup';
+  box.innerHTML = `<h3>${esc(g.wk)}</h3>`;
+  g.items.forEach(([h, tag]) => {
+    const d = document.createElement('details'); d.className = 'hrow';
+    d.innerHTML = `<summary><span class="ht">${esc(h.title)}</span>${tag ? `<span class="tag">${esc(tag.replace(/[“”]/g, '"'))}</span>` : ''}</summary><div class="hb"><p>${esc(h.what)}</p><div class="watch"><span>Watch:</span></div></div>`;
+    h.scenes.forEach(t => { const i = S.findIndex(s => s.t === t); if (i < 0) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'kw'; b.textContent = '▶ ' + t; b.onclick = () => jump(i); d.querySelector('.watch').appendChild(b); });
+    box.appendChild(d);
+  });
+  hintsEl.appendChild(box);
 });
 if (window.NOT_IN_FINAL){
-  const c = document.createElement('div'); c.className = 'hint-c not';
-  c.innerHTML = '<span class="when">She said</span><h3>NOT in the final</h3>' + window.NOT_IN_FINAL.map(([t, w]) => `<p><b>${esc(t)}</b>: ${esc(w)}</p>`).join('');
-  hintsEl.appendChild(c);
+  const box = document.createElement('div'); box.className = 'hgroup not';
+  box.innerHTML = '<h3>Not in the final (her words)</h3>' + window.NOT_IN_FINAL.map(([t, w]) => `<div class="nrow"><b>${esc(t)}</b><span>${esc(w)}</span></div>`).join('');
+  hintsEl.appendChild(box);
 }
 /* ---------- quiz + glossary ---------- */
 const quiz = $('quiz');
+const qcat = t => /^Exam hint/.test(t) ? 'hint' : /^Fill/.test(t) ? 'fill' : /^Short/.test(t) ? 'short' : 'case';
 (window.QUIZ || []).forEach(([type, q, a]) => {
-  const d = document.createElement('details');
-  d.innerHTML = `<summary><span class="qt">${esc(type)}</span><span>${esc(q)}</span></summary><div class="ans">${a.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  const d = document.createElement('details'); d.dataset.c = qcat(type);
+  d.innerHTML = `<summary><span class="qt">${esc(type.replace('Exam hint · ', '★ '))}</span><span>${esc(q)}</span></summary><div class="ans">${a.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
   quiz.appendChild(d);
 });
+const QF = [['all', 'All'], ['hint', '★ Exam hints'], ['fill', 'Fill in the blanks'], ['short', 'Short answers'], ['case', 'Case studies']];
+const qf = $('qf');
+QF.forEach(([k, l]) => { const n = k === 'all' ? quiz.children.length : quiz.querySelectorAll(`[data-c="${k}"]`).length; const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.innerHTML = `${esc(l)} <span class="cnt">${n}</span>`; b.setAttribute('aria-pressed', k === 'all'); b.onclick = () => { qf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); [...quiz.children].forEach(d => { d.hidden = k !== 'all' && d.dataset.c !== k; }); }; qf.appendChild(b); });
 const gb = document.querySelector('#gloss tbody');
 (window.GLOSS || []).forEach(r => { const tr = document.createElement('tr'); tr.innerHTML = r.map(c => `<td>${esc(c)}</td>`).join(''); gb.appendChild(tr); });
+/* ---------- tabs ---------- */
+$('c-hints').textContent = (window.HINTS || []).length; $('c-chap').textContent = S.length; $('c-kw').textContent = kwTotal; $('c-quiz').textContent = quiz.children.length; $('c-gloss').textContent = (window.GLOSS || []).length;
+const tabs = [...document.querySelectorAll('#tabs [role=tab]')];
+function openTab(p, focus){
+  tabs.forEach(t => { const on = t.dataset.p === p; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('p-' + t.dataset.p).hidden = !on; if (on && focus) t.focus(); });
+  store.set('tab', p);
+  if (p === 'chap' && S[si]){ const d = chap.querySelector(`details[data-ch="${S[si].ch}"]`); if (d) d.open = true; }
+}
+tabs.forEach((t, n) => { t.onclick = () => openTab(t.dataset.p); t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); const m = tabs[(n + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; openTab(m.dataset.p, true); } }; });
+openTab(store.get('tab') || 'hints');
 window.__aws = {S, show, apply, render, setMode, setLine, stepTo, get si(){ return si; }, get bi(){ return bi; }, au};
 })();
 
 </script>
-
-</body>
-</html>
+</body></html>
