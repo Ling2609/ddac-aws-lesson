@@ -95,11 +95,13 @@ h2{font-family:var(--display);font-size:1.7rem;margin:0 0 6px;letter-spacing:-.0
 .chcard button:focus-visible{outline:2px solid var(--accent)}
 
 .hints{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scope p{margin:0}
+.hint-c .watch{margin-top:2px}
 .hint-c{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;min-width:0;display:grid;gap:8px;align-content:start}
 .hint-c h3{font-family:var(--display);font-size:1.05rem;margin:0}
 .hint-c p{margin:0;font-size:14.5px;color:var(--muted)}
 .hint-c .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.scope{max-width:80ch;margin:-6px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px}
+.scope{max-width:80ch;margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px}
 .hint-c.not{border-left-color:var(--muted)}
 .hint-c.not .when{color:var(--muted)}
 .xpill rect{fill:rgba(246,160,74,.16);stroke:#f6a04a;stroke-width:2}
@@ -116,8 +118,8 @@ h2{font-family:var(--display);font-size:1.7rem;margin:0 0 6px;letter-spacing:-.0
 details.scope{max-width:80ch;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 14px}
 details.scope summary{cursor:pointer;font-weight:700;font-size:14.5px}
 details.scope p{margin:8px 0 2px;font-size:14.5px;color:var(--muted)}
-.hgroup{margin-bottom:18px;max-width:900px}
-.hgroup h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.hgroup{margin-bottom:26px}
+.hgroup>h3{font-family:var(--display);font-size:1.2rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}.hgroup>h3 span{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 .hrow{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:6px}
 .hrow summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:11px 14px}
 .hrow summary::-webkit-details-marker{display:none}
@@ -370,8 +372,8 @@ path.capl{fill:none;stroke:var(--st-fg);stroke-width:3;stroke-dasharray:12 8}
       <button role="tab" type="button" data-p="gloss" id="t-gloss">Glossary <span class="cnt" id="c-gloss"></span></button>
     </div>
     <div class="panel" id="p-hints" role="tabpanel" aria-labelledby="t-hints">
-      <p class="sub">What your lecturer said she will ask, asked in class, or flagged. Open a hint to see what to know and which scenes cover it.</p>
-      <details class="scope"><summary>Exam format and scope</summary><p id="scopeTxt"></p></details>
+      <p class="sub">What your lecturer said she will ask, asked in class, or flagged. Tap a ▶ button to watch the matching scene.</p>
+      <div class="scope"><p id="scopeTxt"></p></div>
       <div id="hints"></div>
     </div>
     <div class="panel" id="p-chap" role="tabpanel" aria-labelledby="t-chap" hidden>
@@ -4221,18 +4223,18 @@ const groups = [];
 (window.HINTS || []).forEach(h => { const [wk, ...rest] = h.when.split(' · '); let g = groups.find(x => x.wk === wk); if (!g){ g = {wk, items: []}; groups.push(g); } g.items.push([h, rest.join(' · ')]); });
 groups.forEach(g => {
   const box = document.createElement('div'); box.className = 'hgroup';
-  box.innerHTML = `<h3>${esc(g.wk)}</h3>`;
+  box.innerHTML = `<h3>${esc(g.wk)} <span>${g.items.length}</span></h3><div class="hints"></div>`;
   g.items.forEach(([h, tag]) => {
-    const d = document.createElement('details'); d.className = 'hrow';
-    d.innerHTML = `<summary><span class="ht">${esc(h.title)}</span>${tag ? `<span class="tag">${esc(tag.replace(/[“”]/g, '"'))}</span>` : ''}</summary><div class="hb"><p>${esc(h.what)}</p><div class="watch"><span>Watch:</span></div></div>`;
+    const d = document.createElement('article'); d.className = 'hint-c';
+    d.innerHTML = `${tag ? `<span class="when">${esc(tag)}</span>` : ''}<h3>${esc(h.title)}</h3><p>${esc(h.what)}</p><div class="watch"></div>`;
     h.scenes.forEach(t => { const i = S.findIndex(s => s.t === t); if (i < 0) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'kw'; b.textContent = '▶ ' + t; b.onclick = () => jump(i); d.querySelector('.watch').appendChild(b); });
-    box.appendChild(d);
+    box.querySelector('.hints').appendChild(d);
   });
   hintsEl.appendChild(box);
 });
 if (window.NOT_IN_FINAL){
   const box = document.createElement('div'); box.className = 'hgroup not';
-  box.innerHTML = '<h3>Not in the final (her words)</h3>' + window.NOT_IN_FINAL.map(([t, w]) => `<div class="nrow"><b>${esc(t)}</b><span>${esc(w)}</span></div>`).join('');
+  box.innerHTML = '<h3>Not in the final (her words)</h3><div class="hints">' + window.NOT_IN_FINAL.map(([t, w]) => `<article class="hint-c not"><span class="when">Skip for the final</span><h3>${esc(t)}</h3><p>${esc(w)}</p></article>`).join('') + '</div>';
   hintsEl.appendChild(box);
 }
 /* ---------- quiz + glossary ---------- */
