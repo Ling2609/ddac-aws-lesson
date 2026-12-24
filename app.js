@@ -1,7 +1,7 @@
 /* Pages, progress, reading aloud and marking. */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], main = $("#main"), KEY = "awan1";
-let S = { q: {}, d: {}, b: {}, c: {}, zh: false };
+let S = { q: {}, d: {}, b: {}, c: {}, w: {}, zh: false };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem("awan-zh", S.zh ? "1" : "0"); } catch (e) {} };
 const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
@@ -26,7 +26,8 @@ function cover(btn, box, on = "Cover the answers", off = "Uncover all") {
 
 /* sound: recorded stories, and the browser's voice for rhymes */
 const au = new Audio(); let cur = null;
-function stop() { au.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); if (cur) { cur.end(); cur = null; } }
+function stop() { filmStop?.(); au.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); if (cur) { cur.end(); cur = null; } }
+window.quietAll = stop;
 function playStory(r, btn, list, from = 0) {
   const same = cur && cur.btn === btn && !from; stop(); if (same) return;
   const T = STORY_T[r], li = $$("li", list), end = () => { btn.textContent = "Play the story"; li.forEach(x => x.classList.remove("now")); au.ontimeupdate = null; };
@@ -138,8 +139,15 @@ const PAGES = {
     const all = ORDER.map(r => ({ r, ...level(r) })), ok = all.reduce((a, x) => a + x.ok, 0), n = all.reduce((a, x) => a + x.n, 0), nx = all.find(x => x.l < 2);
     const row = l => `<section class="tl ${l.c}" aria-label="${l.name}"><h2>${l.name}<span>${l.what}</span></h2>${l.st.map(r => `<a class="stn l${level(r).l} ${nx && nx.r === r ? "here" : ""}" href="#${r}"><svg class="w${level(r).l}" viewBox="0 0 160 100" aria-hidden="true">${ART[r]}</svg><span class="rail"></span><b>${ST[r].t}</b>${esc(ST[r].topic)}</a>`).join("")}</section>`;
     main.innerHTML = `<section class="sky"><div class="in"><div class="top"><div><h1>Ride the line, pass DDAC</h1><p>Every station is one topic. Something silly happens there, and the silly thing is what you remember in the exam hall.</p></div><div><a class="btn go" href="#${nx ? nx.r : "paper"}">${nx ? (ok ? "Continue: " : "Start: ") + ST[nx.r].t : "Sit a practice paper"}</a><p class="note">${ok} of ${n} quick questions right</p></div></div><div class="lines">${row(LINES[0])}<div class="pairl">${row(LINES[1])}${row(LINES[2])}</div>${row(LINES[3])}</div></div></section>
-    <section class="band"><div class="in"><h2>Pick by the time you have</h2><div class="path"><p><a href="#${nx ? nx.r : "kuih"}">15 minutes: one station</a><br>Hear the story, cover the rhyme, play, then write one answer.</p><p><a href="#diagrams">10 minutes: a ??? diagram</a><br>The template she showed in class. Name the missing service and prove it.</p><p><a href="#blanks">5 minutes: blanks</a><br>Exact word 2 marks, close word 1. Wrong ones come back.</p><p><a href="#rhymes">On the LRT: rhymes</a><br>All 15 on one page. Cover the meanings and say them.</p><p><a href="#paper">2 hours: a practice paper</a><br>Blanks, essays and ??? diagrams together.</p><p><a href="#lesson">Topic still new: the lesson</a><br>One narrator explains everything from zero, 92 minutes in 12 chapters.</p></div></div></section>
+    <section class="band"><div class="in"><h2>Pick by the time you have</h2><div class="path"><p><a href="#${nx ? nx.r : "kuih"}">15 minutes: one station</a><br>Watch the video, cover the rhyme, play, then write one answer.</p><p><a href="#watch">20 minutes: all the videos</a><br>Mei and Aina act out every station, one after another.</p><p><a href="#diagrams">10 minutes: a ??? diagram</a><br>The template she showed in class. Name the missing service and prove it.</p><p><a href="#blanks">5 minutes: blanks</a><br>Exact word 2 marks, close word 1. Wrong ones come back.</p><p><a href="#rhymes">On the LRT: rhymes</a><br>All 15 on one page. Cover the meanings and say them.</p><p><a href="#paper">2 hours: a practice paper</a><br>Blanks, essays and ??? diagrams together.</p><p><a href="#lesson">Topic still new: the lesson</a><br>One narrator explains everything from zero, 92 minutes in 12 chapters.</p></div></div></section>
     <section class="band tint"><div class="in"><h2>Close your eyes and ride it</h2><p class="gap">Read these pictures once, then say the stations in order. If you can see the place, the keywords come with it.</p><ol class="walk">${ORDER.map(r => `<li><a href="#${r}"><b>${ST[r].t}.</b></a> ${esc(ST[r].hook)}</li>`).join("")}</ol><p class="note">Progress and answers are saved in this browser only.</p></div></section>`;
+  },
+  watch() {
+    const mins = Math.round(ORDER.reduce((a, r) => a + STORY_T[r][STORY_T[r].length - 1][1], 0) / 60);
+    main.innerHTML = head("Watch", `All 15 station videos in a row, about ${mins} minutes. Each one ends with its rhyme, so say it out loud.`) + `<section class="band"><div class="in watch"><div class="mv"></div><div><h2>Stations</h2><ol class="chs">${ORDER.map((r, i) => `<li><button data-i="${i}"><b>${ST[r].t}</b> <span class="note">${esc(ST[r].topic)}${S.w[r] ? ", watched" : ""}</span></button></li>`).join("")}</ol></div></div></section>`;
+    const mark = i => $$(".chs button").forEach((b, j) => { b.setAttribute("aria-pressed", i === j); if (i === j) b.parentNode.parentNode.scrollTop = b.offsetTop - b.parentNode.parentNode.offsetTop - 60; });
+    const P = filmPlayer($(".mv"), ORDER, { onStart: mark, onEnd: (i, r) => { S.w[r] = 1; save(); } });
+    $(".chs").onclick = e => { const b = e.target.closest("button"); if (b) { P.chapter(+b.dataset.i); $(".mv").scrollIntoView({ block: "nearest" }); } };
   },
   rhymes() {
     main.innerHTML = head("Rhymes", "Say the line, then say what it means. Use the 中文 button at the top to switch every rhyme to Chinese.", `<button class="all" aria-pressed="false">Cover every meaning</button>`);
@@ -193,20 +201,22 @@ const PAGES = {
 };
 function station(r) {
   const R = ST[r], i = ORDER.indexOf(r), nx = ORDER[i + 1], lv = level(r), L = LINES.find(l => l.st.includes(r)), bl = BLANKS.map((b, j) => j).filter(j => BLANKS[j].s === r);
-  const J = [["story", "Story"], ["rhyme", "Rhyme"], ["pairs", "Pairs"], ["play", "Play"], ["check", "Check"], ["write", "Write"]];
+  const J = [["watch", "Watch"], ["story", "Story"], ["rhyme", "Rhyme"], ["pairs", "Pairs"], ["play", "Play"], ["check", "Check"], ["write", "Write"]];
   main.innerHTML = `<section class="rhead"><div class="in two"><div><h1>${R.t}</h1><p class="gap"><b>${esc(R.topic)}.</b> ${esc(R.hook)}</p><p class="said"><b>${EVL[R.ev]}</b> ${esc(R.evq)}</p><div class="jump scroll">${J.map(([k, t]) => `<a data-to="${k}" href="#${r}">${t}</a>`).join("")}</div></div><svg class="w2" viewBox="0 0 160 100" role="img" aria-label="${esc(R.t)}">${ART[r]}</svg></div></section>
-  <section class="band" id="s-story"><div class="in"><h2>The story</h2><div class="row gap"><button class="pl go">Play the story</button><button class="cz" aria-pressed="false">Hide the keywords</button></div><ul class="chat">${R.story.map(l => `<li class="${l[0]}"><span class="n">${l[0] === "M" ? "Mei" : "Aina"}</span>${md(l.slice(2))}</li>`).join("")}</ul></div></section>
-  <section class="band tint" id="s-rhyme"><div class="in k"></div></section>
-  <section class="band" id="s-pairs"><div class="in pp"><h2>Keyword pairs</h2><button class="cp gap"></button><div class="pairs">${pairsOf(r)}</div></div></section>
-  <section class="band tint" id="s-play"><div class="in"><h2 style="margin-bottom:22px">Play with it</h2>${R.sims.map(s => `<div class="sim" data-s="${s}"></div>`).join("")}</div></section>
-  <section class="band" id="s-check"><div class="in"><h2>Quick check</h2><p class="note gap">${lv.ok ? `${lv.ok} of ${lv.n} right so far. ` : ""}Get them all right to light the station.</p><div class="z"></div><p class="big fin gap" role="status"></p>${bl.length ? `<h2 class="gap" style="margin-top:40px">Blanks from this station</h2><div class="bb gap"></div>` : ""}</div></section>
-  <section class="band tint" id="s-write"><div class="in"><h2>Write it like the exam</h2></div></section>
-  <section class="band"><div class="in"><h2>Still not clear?</h2><p class="gap">Watch the matching scenes.</p><div class="sc">${R.sc.map(j => `<a class="btn" href="#episodes" data-ep="${j}">${esc(SCENES[j])}</a>`).join("")}</div><div class="row" style="margin-top:32px"><a class="btn" href="#line">Back to the map</a>${nx ? `<a class="btn go" href="#${nx}">Next station: ${ST[nx].t}</a>` : `<a class="btn go" href="#paper">Practice paper</a>`}</div></div></section>`;
+  <section class="band" id="s-watch"><div class="in"><h2>Watch it</h2><div class="mv"></div></div></section>
+  <section class="band tint" id="s-story"><div class="in"><h2>Now tell it without the keywords</h2><div class="row gap"><button class="pl">Play the story</button><button class="cz go2" aria-pressed="false">Hide the keywords</button></div><ul class="chat">${R.story.map(l => `<li class="${l[0]}"><span class="n">${l[0] === "M" ? "Mei" : "Aina"}</span>${md(l.slice(2))}</li>`).join("")}</ul></div></section>
+  <section class="band" id="s-rhyme"><div class="in k"></div></section>
+  <section class="band tint" id="s-pairs"><div class="in pp"><h2>Keyword pairs</h2><button class="cp gap"></button><div class="pairs">${pairsOf(r)}</div></div></section>
+  <section class="band" id="s-play"><div class="in"><h2 style="margin-bottom:22px">Play with it</h2>${R.sims.map(s => `<div class="sim" data-s="${s}"></div>`).join("")}</div></section>
+  <section class="band tint" id="s-check"><div class="in"><h2>Quick check</h2><p class="note gap">${lv.ok ? `${lv.ok} of ${lv.n} right so far. ` : ""}Get them all right to light the station.</p><div class="z"></div><p class="big fin gap" role="status"></p>${bl.length ? `<h2 class="gap" style="margin-top:40px">Blanks from this station</h2><div class="bb gap"></div>` : ""}</div></section>
+  <section class="band" id="s-write"><div class="in"><h2>Write it like the exam</h2></div></section>
+  <section class="band tint"><div class="in"><h2>Still not clear?</h2><p class="gap">Watch the matching scenes.</p><div class="sc">${R.sc.map(j => `<a class="btn" href="#episodes" data-ep="${j}">${esc(SCENES[j])}</a>`).join("")}</div><div class="row" style="margin-top:32px"><a class="btn" href="#line">Back to the map</a>${nx ? `<a class="btn go" href="#${nx}">Next station: ${ST[nx].t}</a>` : `<a class="btn go" href="#paper">Practice paper</a>`}</div></div></section>`;
   const ch = $(".chat"), z = $(".cz"); $(".k").append(rhymeCard(r)); cover($(".cp"), $(".pp"), "Cover the right side");
   $$(".sim", main).forEach(b => SIMS[b.dataset.s](b));
   quiz($(".z"), R.quiz.map((_, j) => [r, j]), (a, b) => { $(".fin").textContent = a === b ? "The light is on. Station cleared." : `${a} of ${b}. Go back to the story for the ones you missed, then try again.`; });
   if (bl.length) blanks($(".bb"), bl, "st-b"); R.write.forEach(w => $("#s-write .in").append(writer(w)));
-  $(".pl").onclick = e => playStory(r, e.target, ch);
+  filmPlayer($(".mv"), [r], { onEnd: () => { S.w[r] = 1; save(); } });
+  $("#s-story .pl").onclick = e => playStory(r, e.target, ch);
   z.onclick = () => { const on = ch.classList.toggle("cloze"); $$(".show", ch).forEach(x => x.classList.remove("show")); z.setAttribute("aria-pressed", on); z.textContent = on ? "Show the keywords" : "Hide the keywords"; };
   ch.onclick = e => { if (e.target.tagName === "MARK" && ch.classList.contains("cloze")) e.target.classList.toggle("show"); };
   main.onclick = e => { const a = e.target.closest("[data-ep]"); if (a) { S.ep = +a.dataset.ep; save(); } };
