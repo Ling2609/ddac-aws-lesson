@@ -5,6 +5,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<script>
+/* Light or dark: light unless you choose dark. Saved as awan-theme. */
+(() => { const r = document.documentElement, get = () => { try { return localStorage.getItem("awan-theme") === "dark" ? "dark" : "light"; } catch (e) { return r.dataset.want || "light"; } };
+  const set = () => { const t = get(); if (r.getAttribute("data-theme") !== t) r.setAttribute("data-theme", t); };
+  set(); new MutationObserver(set).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); addEventListener("storage", set);
+  window.setTheme = t => { r.dataset.want = t; try { localStorage.setItem("awan-theme", t); } catch (e) {} set(); }; })();
+</script>
 <style>
 /* Layout: one always-dark "screen" stage (it plays like a video) on a calm, theme-aware study page.
    Below it: caption, controls, a chapter map, a keyword index that jumps to scenes, practice questions. */

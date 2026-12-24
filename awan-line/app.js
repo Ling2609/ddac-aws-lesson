@@ -13,7 +13,7 @@ let sample = null;
 Promise.resolve(window.claude?.use?.("sample")).then(t => { sample = t || null; if (t) $$(".ask").forEach(b => { b.hidden = false; }); }).catch(() => {});
 
 /* language switch */
-const lang = $(".lang");
+const lang = $(".zhb");
 const setLang = () => { document.documentElement.classList.toggle("zhr", S.zh); lang.textContent = S.zh ? "English" : "中文"; lang.setAttribute("aria-label", S.zh ? "Switch the rhymes to English" : "Switch the rhymes to Chinese"); };
 lang.onclick = () => { S.zh = !S.zh; save(); stop(); setLang(); };
 
@@ -216,5 +216,8 @@ function go() {
   scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { go(); main.focus({ preventScroll: true }); });
+/* light and dark */
+const th = $(".theme"), setTh = () => { const d = document.documentElement.dataset.theme === "dark"; th.textContent = d ? "Light" : "Dark"; th.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
+th.onclick = () => { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); setTh(); }; setTh();
 setLang(); go();
 }
