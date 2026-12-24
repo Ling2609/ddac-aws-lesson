@@ -1,13 +1,14 @@
-# AWS from the Ground Up (DDAC CT071-3-3)
+# Awan Line: DDAC revision (CT071-3-3)
 
-Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it holds the recorded voices.
-If the audio folder is missing, the page falls back to the browser's built-in voice.
+Open `index.html` in Chrome or Edge. Everything is reached from the tabs at the top.
 
-- Lesson: straight explanation, one narrator (~92 min).
-- Gossip: cartoon story with Mei and Aina (~114 min).
-- The two .md files are the full scripts (useful as NotebookLM sources).
+- **Stations**: 15 topics on a train map, each with a story, a rhyme, keyword pairs, games, a quick check and essays.
+- **Rhymes, Pairs, Patterns, ??? diagrams, Blanks, Practice paper**: exam practice. Rhymes are in English or 中文.
+- **Episodes**: the gossip cartoon with Mei and Aina, 116 scenes (~149 min).
+- **Lesson**: the original narrated lesson, one narrator (~92 min), with exam hints, keywords and glossary.
 
-## Awan Line
+Keep all the files and the `audio` folder together, because the voices are in there.
+`lesson.html` and `gossip.html` also open on their own.
+Rhymes, patterns and marks are study aids, not the real exam.
 
-Open `awan-line/index.html` for interactive revision: 15 train stations, one topic each, with stories, rhymes (English or 中文), games, blanks, ??? diagrams and practice papers.
-Keep the whole `awan-line` folder together, because the voices are inside it. Rhymes, patterns and marks are study aids, not the real exam.
+The two `.md` scripts are the full lesson and gossip scripts (useful as NotebookLM sources).

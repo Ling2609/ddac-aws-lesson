@@ -1,31 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Awan Line: DDAC revision</title>
-<meta name="claude:search" content="Interactive exam revision for a cloud computing (AWS) module, set on an illustrated train line where each of 15 stations is one topic. A student hears short stories, learns rhymes in English or Chinese, plays with scaling, queues, policies and caches, fills in blanks, solves architecture diagrams with missing boxes and sits practice papers. Sky-blue transit map; works like a memory palace or study game.">
-<script>
-/* Light or dark: light unless you choose dark. Saved as awan-theme. */
-(() => { const r = document.documentElement, get = () => { try { return localStorage.getItem("awan-theme") === "dark" ? "dark" : "light"; } catch (e) { return r.dataset.want || "light"; } };
-  const set = () => { const t = get(); if (r.getAttribute("data-theme") !== t) r.setAttribute("data-theme", t); };
-  set(); new MutationObserver(set).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); addEventListener("storage", set);
-  window.setTheme = t => { r.dataset.want = t; try { localStorage.setItem("awan-theme", t); } catch (e) {} set(); }; })();
-</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+SC:wght@700&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="bar"><a class="logo" href="#line">Awan Line</a><nav class="scroll" aria-label="Sections"><a href="#line">Stations</a><a href="#rhymes">Rhymes</a><a href="#pairs">Pairs</a><a href="#patterns">Patterns</a><a href="#diagrams">??? diagrams</a><a href="#blanks">Blanks</a><a href="#paper">Practice paper</a><a href="#episodes">Episodes</a></nav><button class="lang theme" type="button">Dark</button><button class="lang zhb" type="button" aria-label="Switch the rhymes to Chinese">中文</button></header>
-<main id="main" tabindex="-1"><p style="padding:24px">The train is coming…</p></main>
-<script src="stations1.js"></script>
-<script src="stations2.js"></script>
-<script src="rhymes.js"></script>
-<script src="practice.js"></script>
-<script src="blanks.js"></script>
-<script src="story-times.js"></script>
-<script src="art.js"></script>
-<script src="play.js"></script>
-<script src="app.js"></script>
-</body>
+<title>Awan Line has moved</title>
+<script>location.replace("../index.html" + location.hash);</script>
+<p><a href="../index.html">Awan Line is now the main page. Open it here.</a></p>
 </html>
