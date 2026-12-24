@@ -213,6 +213,7 @@ function go() {
   stop(); main.onclick = null; const h = location.hash.slice(1), id = Object.hasOwn(ST, h) || Object.hasOwn(PAGES, h) ? h : "line";
   ST[id] ? station(id) : PAGES[id]();
   $$(".bar nav a").forEach(a => { const on = a.hash === "#" + (ST[id] ? "line" : id); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  const nav = $(".bar nav"), at = $("a.on", nav); if (at) nav.scrollLeft = at.offsetLeft - nav.offsetLeft - (nav.clientWidth - at.offsetWidth) / 2;
   scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { go(); main.focus({ preventScroll: true }); });
